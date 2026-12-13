@@ -1,0 +1,20 @@
+name: Validate Infrastructure Compose
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-compose:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout infrastructure repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose configuration with dummy env
+        env:
+          THEORY_DOJO_MONGO_URI: mongodb://placeholder:placeholder@localhost:27017/devcraft_theory_dojo
+        run: docker compose -f compose.yaml config > /dev/null
