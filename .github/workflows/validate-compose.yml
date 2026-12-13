@@ -54,5 +54,5 @@ jobs:
 
       - name: Validate Compose YAML & service configuration
         env:
-          THEORY_DOJO_MONGO_URI: mongodb://placeholder:placeholder@localhost:27017/devcraft_theory_dojo
+          THEORY_DOJO_MONGO_URI: mongodb://localhost:27017/devcraft_theory_dojo
         run: docker compose -f compose.yaml config > /dev/null

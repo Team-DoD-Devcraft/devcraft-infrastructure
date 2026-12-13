@@ -11,7 +11,7 @@ This repository manages Docker Compose orchestration, deployment scripts, and in
 
 1. Validate Compose configuration cleanly:
    ```bash
-   THEORY_DOJO_MONGO_URI=mongodb://placeholder:placeholder@localhost:27017/devcraft_theory_dojo \
+   THEORY_DOJO_MONGO_URI=mongodb://localhost:27017/devcraft_theory_dojo \
      docker compose -f compose.yaml config
    ```
 2. Confirm `.env` and real MongoDB/JWT secrets are **not** staged or committed (`git ls-files .env` must be empty).
