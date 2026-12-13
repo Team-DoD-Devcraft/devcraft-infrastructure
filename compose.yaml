@@ -1,0 +1,31 @@
+services:
+  theory-dojo-api:
+    image: ${THEORY_DOJO_IMAGE:-devcraft-theory-dojo-backend:local}
+    build:
+      context: ${THEORY_DOJO_BUILD_CONTEXT:-../devcraft-theory-dojo-backend}
+      dockerfile: Dockerfile
+    container_name: devcraft-theory-dojo-api
+    ports:
+      - '5001:5001'
+    environment:
+      PORT: 5001
+      NODE_ENV: ${NODE_ENV:-production}
+      MONGO_URI: ${THEORY_DOJO_MONGO_URI:?Set THEORY_DOJO_MONGO_URI}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:5173}
+      JWT_ISSUER: ${JWT_ISSUER:-devcraft-auth}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-devcraft-services}
+      JWKS_URI: ${JWKS_URI:-}
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:-}
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:5001/api/ready').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
