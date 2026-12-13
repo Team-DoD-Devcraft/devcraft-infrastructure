@@ -2,16 +2,16 @@
 
 ## Repository Boundaries (`Team-DoD-Devcraft`)
 
-| Repository | Responsibility | Default Port | Database |
-| :--- | :--- | :--- | :--- |
-| `devcraft` | Shared React + TypeScript Frontend | `5173` | None (API client only) |
-| `devcraft-auth-backend` | Central Auth, JWT RS256 signing & JWKS | `5000` | `devcraft_auth` |
-| `devcraft-theory-dojo-backend` | Theory Dojo lessons, puzzles & XP | `5001` | `devcraft_theory_dojo` |
-| `devcraft-guided-workspace-backend` | Guided Coding Workspace | `5002` | `devcraft_guided_workspace` |
-| `devcraft-debug-arena-backend` | Debug Arena challenges | `5003` | `devcraft_debug_arena` |
-| `devcraft-blogs-backend` | Blogs & Community | `5004` | `devcraft_blogs` |
-| `devcraft-mentorship-backend` | Mentorship & AI Agent | `5005` | `devcraft_mentorship` |
-| `devcraft-infrastructure` | Central Docker Compose & deployment docs | — | — |
+| Repository | Implementation Status | Responsibility | Default Port | Database |
+| :--- | :--- | :--- | :--- | :--- |
+| `devcraft` | Active (Implemented) | Shared React + TypeScript Frontend | `5173` | None (API client only) |
+| `devcraft-theory-dojo-backend` | Active (Reference Microservice) | Theory Dojo lessons, puzzles & XP | `5001` | `devcraft_theory_dojo` |
+| `devcraft-infrastructure` | Prepared (Ready to Publish) | Central Docker Compose & deployment docs | — | — |
+| `devcraft-guided-workspace-backend` | Early / Mapping Pending | Guided Coding Workspace | `5002` | `devcraft_guided_workspace` |
+| `devcraft-mentorship-backend` | Early Scaffold / Mapping Pending | Mentorship & AI Agent | `5005` | `devcraft_mentorship` |
+| `devcraft-auth-backend` | Planned | Central Auth, JWT RS256 signing & JWKS | `5000` | `devcraft_auth` |
+| `devcraft-debug-arena-backend` | Planned | Debug Arena challenges | `5003` | `devcraft_debug_arena` |
+| `devcraft-blogs-backend` | Planned | Blogs & Community | `5004` | `devcraft_blogs` |
 
 ## Key Principles
 
