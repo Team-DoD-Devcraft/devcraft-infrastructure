@@ -1,0 +1,12 @@
+flowchart LR
+    Jira["1. Jira Ticket\n(DEV-123)\nScoped Task"]
+    Branch["2. Feature Branch\nfeature/DEV-123-slug\n(from latest main)"]
+    Local["3. Local Pre-Flight\nnpm run lint\nnpm run format:check\nnpm test"]
+    PR["4. Open Pull Request\nPR Template + Jira ID\nNo .env / secrets"]
+    CI["5. GitHub Actions CI\n• verify (Node 20.x)\n• secret-hygiene\n• dependency-audit\n• validate-compose (infra)"]
+    Review["6. Ruleset Gate\n• ≥1 Approving Review\n• CODEOWNERS Approval\n• Stale Approval Dismissed\n• Conversations Resolved"]
+    Merge["7. Protected main\nNo Force Push\nNo Direct Commits\nNo Deletion"]
+
+    Jira --> Branch --> Local --> PR --> CI --> Review --> Merge
+    CI -.->|Fail: Fix & Push| Local
+    Review -.->|Changes Requested| Local

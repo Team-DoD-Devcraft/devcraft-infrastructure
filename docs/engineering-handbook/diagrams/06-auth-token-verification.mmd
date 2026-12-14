@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant User as React SPA (devcraft)
+    participant Auth as devcraft-auth-backend (Private Key)
+    participant Svc as Domain Microservice (e.g., Theory Dojo)
+
+    User->>Auth: 1. POST /api/auth/login (credentials)
+    Auth->>Auth: 2. Verify password hash & load roles/permissions
+    Auth-->>User: 3. Signed JWT Access Token (RS256/ES256, kid, iss, aud, exp)
+
+    Note over Auth,Svc: Background / Cold-Start Key Fetch (Cached with TTL)
+    Svc->>Auth: 4. GET /.well-known/jwks.json (Public Keys only)
+    Auth-->>Svc: 5. JWKS JSON (kid -> Public Key)
+
+    User->>Svc: 6. GET/POST /api/... + Authorization: Bearer <JWT>
+    Svc->>Svc: 7. Local crypto verify (alg in RS256/ES256, iss, aud, exp, nbf, kid)
+    Svc->>Svc: 8. Authorize: requirePermission(...) + req.user.id ownership check
+    Svc-->>User: 9. 200 OK (DTO response) or 401/403

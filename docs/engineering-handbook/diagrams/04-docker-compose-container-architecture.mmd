@@ -1,0 +1,35 @@
+flowchart TB
+    Browser["User Browser (Host / Internet)\nCannot resolve internal Docker DNS!"]
+
+    subgraph Host["Docker Host — devcraft-infrastructure/compose.yaml"]
+        subgraph Net["Internal Bridge Network: devcraft_net"]
+            Web["frontend (Nginx Gateway + SPA)\nHost :80 (or :5173 dev) -> Container :8080\nServes dist/ & proxies /api/<service>/*"]
+            Auth["auth-api\nInternal :5000 (not exposed in prod)"]
+            Theory["theory-dojo-api (Active in compose.yaml)\nInternal :5001 · Health: /api/ready"]
+            Guided["guided-workspace-api\nInternal :5002 (Target)"]
+            Debug["debug-arena-api\nInternal :5003 (Target)"]
+            Blogs["blogs-api\nInternal :5004 (Target)"]
+            Mentor["mentorship-api\nInternal :5005 (Target)"]
+        end
+    end
+
+    Atlas[("MongoDB Atlas (External Managed Cloud)\nTLS 1.2+ mongodb+srv://\nNo production MongoDB container")]
+
+    Browser -->|HTTP/HTTPS :80 / :443| Web
+    Web -->|/api/auth/*| Auth
+    Web -->|/api/theory-dojo/*| Theory
+    Web -->|/api/guided/*| Guided
+    Web -->|/api/debug/*| Debug
+    Web -->|/api/blogs/*| Blogs
+    Web -->|/api/mentorship/*| Mentor
+
+    Theory -.->|Internal DNS: http://auth-api:5000/.well-known/jwks.json| Auth
+    Guided -.->|JWKS| Auth
+    Mentor -.->|JWKS| Auth
+
+    Auth --> Atlas
+    Theory --> Atlas
+    Guided --> Atlas
+    Debug --> Atlas
+    Blogs --> Atlas
+    Mentor --> Atlas

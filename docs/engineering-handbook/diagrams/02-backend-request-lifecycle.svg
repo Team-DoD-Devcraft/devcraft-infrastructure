@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 445" width="940" height="445" role="img" aria-label="2. Backend HTTP Request Lifecycle (Golden Template Standard)">
+  <defs>
+    <style>
+      .title { font: 700 18px 'Segoe UI', Arial, sans-serif; fill: #0F172A; }
+      .subtitle { font: 400 11.5px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .sec-title { font: 700 12px 'Segoe UI', Arial, sans-serif; fill: #1E293B; letter-spacing: 0.4px; }
+      .box-title { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #0F172A; }
+      .box-sub { font: 400 10.5px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .mono { font: 600 10.5px 'Consolas', 'Courier New', monospace; fill: #1E293B; }
+      .badge { font: 700 9.5px 'Segoe UI', Arial, sans-serif; fill: #FFFFFF; }
+      .lbl { font: 600 10px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .small { font: 400 9.5px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .white-title { font: 700 12.5px 'Segoe UI', Arial, sans-serif; fill: #FFFFFF; }
+      .white-sub { font: 400 10.5px 'Segoe UI', Arial, sans-serif; fill: #E2E8F0; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="938" height="443" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="938" height="56" rx="12" fill="#F8FAFC"/>
+  <rect x="1" y="45" width="938" height="12" fill="#F8FAFC"/>
+  <line x1="1" y1="57" x2="939" y2="57" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="22" y="27" class="title">2. Backend HTTP Request Lifecycle (Golden Template Standard)</text>
+  <text x="22" y="46" class="subtitle">Reference implementation verified in devcraft-theory-dojo-backend/src/app.js — strict one-way layer boundaries</text>
+
+  <!-- Top Happy Path Flow -->
+  <!-- 1 Client -->
+  <rect x="24" y="84" width="110" height="82" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="79" y="109" text-anchor="middle" class="box-title">Client</text>
+  <text x="79" y="126" text-anchor="middle" class="small">HTTP Request</text>
+  <text x="79" y="141" text-anchor="middle" class="mono">Bearer JWT</text>
+  <text x="79" y="155" text-anchor="middle" class="small">+ JSON Body</text>
+
+  <line x1="134" y1="125" x2="156" y2="125" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- 2 Global Middleware -->
+  <rect x="158" y="74" width="152" height="104" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/>
+  <text x="234" y="94" text-anchor="middle" class="box-title">Global Middleware</text>
+  <text x="168" y="111" class="small">1. helmet() headers</text>
+  <text x="168" y="125" class="small">2. apiRateLimiter</text>
+  <text x="168" y="139" class="small">3. cors(allowlist)</text>
+  <text x="168" y="153" class="small">4. express.json(100kb)</text>
+  <text x="168" y="167" class="small">5. requestLogger (reqId)</text>
+
+  <line x1="310" y1="125" x2="332" y2="125" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- 3 Route + Route MW -->
+  <rect x="334" y="74" width="152" height="104" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+  <text x="410" y="94" text-anchor="middle" class="box-title">Route + Guard MW</text>
+  <text x="344" y="111" class="mono">src/routes/*.js</text>
+  <text x="344" y="126" class="small">• verifyToken (JWKS)</text>
+  <text x="344" y="140" class="small">• requirePermission()</text>
+  <text x="344" y="154" class="small">• validate(zodSchema)</text>
+  <text x="344" y="168" class="small">• submissionRateLimiter</text>
+
+  <line x1="486" y1="125" x2="508" y2="125" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- 4 Controller -->
+  <rect x="510" y="74" width="128" height="104" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="574" y="94" text-anchor="middle" class="box-title">Controller</text>
+  <text x="574" y="110" text-anchor="middle" class="mono">controllers/</text>
+  <text x="520" y="128" class="small">• Read req.user</text>
+  <text x="520" y="142" class="small">• Call service</text>
+  <text x="520" y="156" class="small">• Format DTO</text>
+  <text x="520" y="170" class="small">• Send HTTP status</text>
+
+  <line x1="638" y1="125" x2="660" y2="125" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- 5 Service -->
+  <rect x="662" y="74" width="128" height="104" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="726" y="94" text-anchor="middle" class="box-title">Service Layer</text>
+  <text x="726" y="110" text-anchor="middle" class="mono">services/</text>
+  <text x="672" y="128" class="small">• Domain rules</text>
+  <text x="672" y="142" class="small">• Server grading</text>
+  <text x="672" y="156" class="small">• Atomic XP award</text>
+  <text x="672" y="170" class="small">• Express-free</text>
+
+  <line x1="790" y1="125" x2="812" y2="125" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- 6 Model & DB -->
+  <rect x="814" y="74" width="104" height="104" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="866" y="94" text-anchor="middle" class="box-title">Model &amp; DB</text>
+  <text x="866" y="110" text-anchor="middle" class="mono">models/</text>
+  <text x="824" y="128" class="small">• Mongoose</text>
+  <text x="824" y="142" class="small">• Indexes</text>
+  <text x="824" y="156" class="small">• MongoDB</text>
+  <text x="824" y="170" class="small">  Atlas TLS</text>
+
+  <!-- Return Path (DTO Response) -->
+  <path d="M 866 178 L 866 232 L 79 232 L 79 169" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="330" y="216" width="335" height="28" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="497" y="234" text-anchor="middle" class="lbl" fill="#065F46">Success Response: Explicit DTO (Strips Answers/Secrets) · 200 / 201 JSON</text>
+
+  <!-- Error Path -->
+  <line x1="410" y1="178" x2="410" y2="296" stroke="#BE123C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <line x1="574" y1="178" x2="574" y2="296" stroke="#BE123C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <line x1="726" y1="178" x2="726" y2="296" stroke="#BE123C" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+
+  <rect x="278" y="298" width="540" height="72" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="548" y="320" text-anchor="middle" class="box-title" fill="#9F1239">Centralized Error Handler (src/middleware/errorHandler.js)</text>
+  <text x="548" y="338" text-anchor="middle" class="box-sub">Maps ZodError (400) · JWT Error (401) · Forbidden (403) · CastError (400) · Duplicate 11000 (409) · Internal (500)</text>
+  <text x="548" y="356" text-anchor="middle" class="small">Attaches X-Request-Id · Hides stack traces &amp; DB internals in NODE_ENV=production</text>
+
+  <path d="M 278 334 L 54 334 L 54 169" fill="none" stroke="#BE123C" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <text x="166" y="326" text-anchor="middle" class="lbl" fill="#9F1239">Safe JSON Error Envelope</text>
+
+  <!-- Health Probes Callout -->
+  <rect x="24" y="388" width="894" height="40" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="40" y="412" class="lbl">Operational Probes (Bypass Auth):  <tspan class="mono">GET /api/health</tspan> (200 process alive — liveness)   |   <tspan class="mono">GET /api/ready</tspan> (200 if MongoDB readyState===1, else 503 — readiness)</text>
+
+</svg>

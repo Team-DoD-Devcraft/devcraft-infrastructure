@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph Services["Microservices (Single-Writer Owners)"]
+        S1["devcraft-auth-backend"]
+        S2["devcraft-theory-dojo-backend"]
+        S3["devcraft-guided-workspace-backend"]
+        S4["devcraft-debug-arena-backend"]
+        S5["devcraft-blogs-backend"]
+        S6["devcraft-mentorship-backend"]
+    end
+
+    subgraph Users["Scoped Atlas DB Users (Custom Roles)"]
+        U1["auth_service_user\nreadWrite on devcraft_auth"]
+        U2["theory_dojo_user\nreadWrite on devcraft_theory_dojo"]
+        U3["guided_workspace_user\nreadWrite on devcraft_guided_workspace"]
+        U4["debug_arena_user\nreadWrite on devcraft_debug_arena"]
+        U5["blogs_service_user\nreadWrite on devcraft_blogs"]
+        U6["mentorship_user\nreadWrite on devcraft_mentorship"]
+    end
+
+    subgraph Cluster["MongoDB Atlas Shared Cluster (6 Logical Databases)"]
+        D1[("devcraft_auth")]
+        D2[("devcraft_theory_dojo\ncourses, lessons, puzzles,\nprogresses, puzzleattempts")]
+        D3[("devcraft_guided_workspace\nguidedprojects, projectsteps,\nuserprojectprogresses...")]
+        D4[("devcraft_debug_arena")]
+        D5[("devcraft_blogs")]
+        D6[("devcraft_mentorship")]
+    end
+
+    S1 --> U1 --> D1
+    S2 --> U2 --> D2
+    S3 --> U3 --> D3
+    S4 --> U4 --> D4
+    S5 --> U5 --> D5
+    S6 --> U6 --> D6

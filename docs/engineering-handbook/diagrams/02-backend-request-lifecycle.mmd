@@ -1,0 +1,18 @@
+flowchart LR
+    Client["HTTP Request\n(Client / SPA)"]
+    GlobalMW["Global Middleware\n1. helmet()\n2. apiRateLimiter\n3. cors(origin)\n4. express.json(100kb)\n5. requestLogger (reqId)"]
+    Route["Route Layer\nsrc/routes/*.js\nEndpoint + Route MW"]
+    AuthVal["Route Middleware\n1. verifyToken (JWKS)\n2. requirePermission()\n3. validate(zodSchema)"]
+    Ctrl["Controller\nsrc/controllers/*.js\nParse req / Send DTO"]
+    Svc["Service Layer\nsrc/services/*.js\nDomain Rules + Grading"]
+    Model["Mongoose Model\nsrc/models/*.js\nSchema + Indexes"]
+    DB[("MongoDB Atlas\nService Database")]
+    Err["Centralized errorHandler\nsrc/middleware/errorHandler.js\nSafe JSON Error + reqId"]
+
+    Client --> GlobalMW --> Route --> AuthVal --> Ctrl --> Svc --> Model --> DB
+    DB --> Model --> Svc --> Ctrl -->|200/201 JSON DTO| Client
+    AuthVal -.->|400/401/403| Err
+    Ctrl -.->|next(err)| Err
+    Svc -.->|Domain Error| Err
+    Model -.->|11000 / CastError| Err
+    Err -->|Safe Error Envelope| Client

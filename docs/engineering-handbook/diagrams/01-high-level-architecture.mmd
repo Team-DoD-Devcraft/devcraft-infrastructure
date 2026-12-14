@@ -1,0 +1,49 @@
+flowchart TB
+    Browser["User Browser\n(SPA Client)"]
+    Frontend["devcraft\nReact + TypeScript + Vite\n(Port 5173 dev / Nginx 80)"]
+
+    subgraph Backends["Backend Microservices (Node.js + Express)"]
+        Auth["devcraft-auth-backend\nPort 5000 · Planned"]
+        Theory["devcraft-theory-dojo-backend\nPort 5001 · Implemented"]
+        Guided["devcraft-guided-workspace-backend\nPort 5002 · Early (Personal Repo)"]
+        Debug["devcraft-debug-arena-backend\nPort 5003 · Planned"]
+        Blogs["devcraft-blogs-backend\nPort 5004 · Planned"]
+        Mentor["devcraft-mentorship-backend\nPort 5005 (cur. 5000) · Early Scaffold"]
+    end
+
+    subgraph Atlas["MongoDB Atlas (Shared Cluster · 6 Isolated Logical Databases)"]
+        DBAuth[("devcraft_auth")]
+        DBTheory[("devcraft_theory_dojo")]
+        DBGuided[("devcraft_guided_workspace")]
+        DBDebug[("devcraft_debug_arena")]
+        DBBlogs[("devcraft_blogs")]
+        DBMentor[("devcraft_mentorship")]
+    end
+
+    Infra["devcraft-infrastructure\nDocker Compose · Scripts · Handbook"]
+    Gov["Team-DoD-Devcraft GitHub Org & Jira\nTeams · Rulesets · CI/CD · Sprint Tracking"]
+
+    Browser -->|HTTPS / REST JSON| Frontend
+    Frontend -->|JWT Bearer + REST| Auth
+    Frontend -->|JWT Bearer + REST| Theory
+    Frontend -->|JWT Bearer + REST| Guided
+    Frontend -->|JWT Bearer + REST| Debug
+    Frontend -->|JWT Bearer + REST| Blogs
+    Frontend -->|JWT Bearer + REST| Mentor
+
+    Auth -->|JWKS Public Keys| Theory
+    Auth -->|JWKS Public Keys| Guided
+    Auth -->|JWKS Public Keys| Debug
+    Auth -->|JWKS Public Keys| Blogs
+    Auth -->|JWKS Public Keys| Mentor
+
+    Auth --> DBAuth
+    Theory --> DBTheory
+    Guided --> DBGuided
+    Debug --> DBDebug
+    Blogs --> DBBlogs
+    Mentor --> DBMentor
+
+    Infra -.->|Orchestrates| Frontend
+    Infra -.->|Orchestrates| Backends
+    Gov -.->|Governs PRs & CI| Infra

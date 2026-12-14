@@ -1,0 +1,32 @@
+flowchart TB
+    Root["Service Repository Root\npackage.json · .env.example · Dockerfile · .dockerignore · .github/"]
+    Index["src/index.js (Mandatory)\nBootstrap, validateEnv, connectDB,\napp.listen & graceful shutdown"]
+    App["src/app.js (Mandatory)\nExpress app wiring (exported for Supertest)"]
+
+    subgraph Core["Mandatory src/ Layers"]
+        Cfg["src/config/\nenv.js · db.js"]
+        Routes["src/routes/\nURL mapping + MW binding"]
+        MW["src/middleware/\nauth · validate · rateLimiters\nrequestLogger · errorHandler"]
+        Ctrl["src/controllers/\nHTTP req/res translation"]
+        Models["src/models/\nMongoose schemas & indexes"]
+    end
+
+    subgraph Optional["Optional src/ Layers (Add When Needed)"]
+        Services["src/services/\nBusiness logic, grading, workflows"]
+        Repos["src/repositories/\nComplex multi-query persistence"]
+        Validators["src/validators/\nReusable Zod schemas"]
+        Utils["src/utils/\nPure helpers (jwt.js, dtos.js)"]
+        Seeds["src/seeds/\nIdempotent dev/demo data"]
+    end
+
+    Tests["tests/ (Mandatory)\nunit/ + integration/"]
+    Docs["docs/ (Recommended)\nopenapi.yaml"]
+
+    Root --> Index --> App
+    Index --> Cfg
+    App --> MW
+    App --> Routes --> Ctrl --> Services --> Models
+    Services -.-> Repos -.-> Models
+    Routes --> Validators
+    Ctrl --> Utils
+    Tests -.-> App
